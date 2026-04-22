@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="/nuevo" class="btn btn-primary mb-3">Nueva cita</a>
+
+<div class="row">
+    {% for c in citas %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>{{ c[1] }} ({{ c[3] }})</h5>
+                <p>Dueño: {{ c[2] }}</p>
+                <p>Fecha: {{ c[4] }}</p>
+
+                <a href="/editar/{{ c[0] }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="/eliminar/{{ c[0] }}" class="btn btn-danger btn-sm">Eliminar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
